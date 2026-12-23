@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "DF-Datafactory-instance"
+		},
+		"LS_Postgresql_password": {
+			"value": ""
+		},
+		"LS_Postgresql_properties_typeProperties_server": {
+			"value": "ep-shiny-frost-big4dzjl-pooler.c-5.ap-southeast-1.aws.neon.tech"
+		},
+		"LS_Postgresql_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"LS_Postgresql_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		},
+		"LS_storage_properties_typeProperties_url": {
+			"value": "https://storageaccnewinstance.dfs.core.windows.net/"
+		}
+	}
+}
