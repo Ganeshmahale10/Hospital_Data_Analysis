@@ -304,7 +304,7 @@
 								"parameters": {
 									"container": "landing",
 									"folder": {
-										"value": "@concat(\n    activity('Read table data').output.firstRow.source_system,\n    '/',\n    activity('Read table data').output.firstRow.source_table_name,\n    '/',\n    convertTimeZone(utcNow(), 'UTC', 'India Standard Time','yyyy-MM-dd_HH:mm:ss')\n)",
+										"value": "@concat(\n    activity('Read table data').output.firstRow.source_system,\n    '/',\n    activity('Read table data').output.firstRow.source_table_name,\n    '/',\n    variables('landing timestamp')\n)",
 										"type": "Expression"
 									}
 								}
