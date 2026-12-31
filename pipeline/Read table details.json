@@ -40,6 +40,12 @@
 						"dependencyConditions": [
 							"Succeeded"
 						]
+					},
+					{
+						"activity": "Set landing timestamp",
+						"dependencyConditions": [
+							"Succeeded"
+						]
 					}
 				],
 				"policy": {
@@ -97,11 +103,75 @@
 						}
 					}
 				]
+			},
+			{
+				"name": "Set landing timestamp",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "landing timestamp",
+					"value": {
+						"value": "@convertTimeZone(utcNow(), 'UTC', 'India Standard Time','yyyy-MM-dd_HH:mm:ss')",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "landing to bronze",
+				"type": "DatabricksJob",
+				"dependsOn": [
+					{
+						"activity": "copy_table_to_file",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 3,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"jobId": "454193040902469",
+					"jobParameters": {
+						"source_system": {
+							"value": "@activity('Read table data').output.firstRow.source_system",
+							"type": "Expression"
+						},
+						"table_name": {
+							"value": "@activity('Read table data').output.firstRow.source_table_name",
+							"type": "Expression"
+						},
+						"landing_timestamp": {
+							"value": "@variables('landing timestamp')",
+							"type": "Expression"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "AzureDatabricks_LS",
+					"type": "LinkedServiceReference"
+				}
 			}
 		],
 		"parameters": {
 			"table_id": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "1"
+			}
+		},
+		"variables": {
+			"landing timestamp": {
+				"type": "String"
 			}
 		},
 		"annotations": []
