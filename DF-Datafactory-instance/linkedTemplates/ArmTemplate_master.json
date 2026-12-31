@@ -7,13 +7,29 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "DF-Datafactory-instance"
 		},
-		"LS_Postgresql_password": {
+		"AzureDatabricks_LS_accessToken": {
 			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'LS_Postgresql'"
+			"metadata": "Secure string for 'accessToken' of 'AzureDatabricks_LS'"
 		},
 		"LS_Azuresql_password": {
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'LS_Azuresql'"
+		},
+		"LS_Postgresql_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_Postgresql'"
+		},
+		"LS_Azuresql_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "sql-db-ser.database.windows.net"
+		},
+		"LS_Azuresql_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "sql-db-caresync"
+		},
+		"LS_Azuresql_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "ganee"
 		},
 		"LS_Postgresql_properties_typeProperties_server": {
 			"type": "string",
@@ -30,18 +46,6 @@
 		"LS_storage_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://storageaccnewinstance.dfs.core.windows.net/"
-		},
-		"LS_Azuresql_properties_typeProperties_server": {
-			"type": "string",
-			"defaultValue": "sql-db-ser.database.windows.net"
-		},
-		"LS_Azuresql_properties_typeProperties_database": {
-			"type": "string",
-			"defaultValue": "sql-db-caresync"
-		},
-		"LS_Azuresql_properties_typeProperties_userName": {
-			"type": "string",
-			"defaultValue": "ganee"
 		},
 		"containerUri": {
 			"type": "string",
@@ -70,11 +74,23 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
-					"LS_Postgresql_password": {
-						"value": "[parameters('LS_Postgresql_password')]"
+					"AzureDatabricks_LS_accessToken": {
+						"value": "[parameters('AzureDatabricks_LS_accessToken')]"
 					},
 					"LS_Azuresql_password": {
 						"value": "[parameters('LS_Azuresql_password')]"
+					},
+					"LS_Postgresql_password": {
+						"value": "[parameters('LS_Postgresql_password')]"
+					},
+					"LS_Azuresql_properties_typeProperties_server": {
+						"value": "[parameters('LS_Azuresql_properties_typeProperties_server')]"
+					},
+					"LS_Azuresql_properties_typeProperties_database": {
+						"value": "[parameters('LS_Azuresql_properties_typeProperties_database')]"
+					},
+					"LS_Azuresql_properties_typeProperties_userName": {
+						"value": "[parameters('LS_Azuresql_properties_typeProperties_userName')]"
 					},
 					"LS_Postgresql_properties_typeProperties_server": {
 						"value": "[parameters('LS_Postgresql_properties_typeProperties_server')]"
@@ -87,15 +103,6 @@
 					},
 					"LS_storage_properties_typeProperties_url": {
 						"value": "[parameters('LS_storage_properties_typeProperties_url')]"
-					},
-					"LS_Azuresql_properties_typeProperties_server": {
-						"value": "[parameters('LS_Azuresql_properties_typeProperties_server')]"
-					},
-					"LS_Azuresql_properties_typeProperties_database": {
-						"value": "[parameters('LS_Azuresql_properties_typeProperties_database')]"
-					},
-					"LS_Azuresql_properties_typeProperties_userName": {
-						"value": "[parameters('LS_Azuresql_properties_typeProperties_userName')]"
 					}
 				}
 			},
